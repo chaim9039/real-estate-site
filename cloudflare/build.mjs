@@ -1,0 +1,22 @@
+// בונה את dist מתוך source ו-media. הרצה מתוך התיקייה cloudflare: node build.mjs
+import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here, '..'), src = path.join(root, 'source'), dist = path.join(here, 'dist');
+const read = f => fs.readFileSync(path.join(src, f), 'utf8').replace(/\r\n/g, '\n');
+const one = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('expected once: ' + a); return s.split(a).join(b); };
+const MED = Object.fromEntries([['city', 'city.jpg'], ['campus', 'campus.jpg'], ['ariel', 'ariel.jpg'], ['logo', 'logo.png'], ['anim', 'logo-anim.webp']].map(([k, f]) => [k, '/media/' + f]));
+let app = one(one(read('app.js'), '@MED@', JSON.stringify(MED)), '@HEAD@', '""');
+app = one(one(app, "const blob=id=>'media/'+", "const blob=id=>'/media/'+"), 'src="media/logo-light.png"', 'src="/media/logo-light.png"');
+if (/["'(]media\//.test(app)) throw new Error('relative media path left');
+const font = (f, u) => `@font-face{font-family:OS;src:url(/fonts/${f}) format("woff2");font-weight:300 800;font-stretch:75% 100%;font-display:swap;unicode-range:${u}}\n`;
+const css = font('he.woff2', 'U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F') + font('ls.woff2', 'U+0020-007E,U+00A0,U+00AB,U+00B2,U+00BB,U+00D7,U+2013-2014,U+2018-201D,U+2026') + read('style.css');
+const tag = s => createHash('sha256').update(s).digest('hex').slice(0, 10);
+fs.rmSync(dist, { recursive: true, force: true });
+for (const d of ['site', 'admin']) for (const x of ['media', 'fonts']) fs.cpSync(x === 'media' ? path.join(root, 'media') : path.join(src, 'fonts'), path.join(dist, d, x), { recursive: true });
+const js = `app.${tag(app)}.js`, st = `style.${tag(css)}.css`;
+fs.writeFileSync(path.join(dist, 'site', js), app); fs.writeFileSync(path.join(dist, 'site', st), css);
+fs.writeFileSync(path.join(dist, 'site', '_headers'), `/app.*\n  Cache-Control: public, max-age=31536000, immutable\n/style.*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/media/*\n  Cache-Control: public, max-age=86400\n`);
+const meta = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/media/logo.png">';
+const json = d => `<script type="application/json" id="data">${d}</script>`;
+fs.writeFileSync(path.join(dist, 'site.html'), `<!doctype html>\n<html lang="he" dir="rtl" data-paths data-admin="@@ADMIN@@"><head>${meta}@@HEAD@@<link rel="preload" href="/fonts/he.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/${st}"></head><body><div id="root">@@BODY@@</div>${json('@@DATA@@')}<script src="/${js}"></script></body></html>\n`);
+fs.writeFileSync(path.join(dist, 'admin.html'), `<!doctype html>\n<html lang="he" dir="rtl" data-version="@@VERSION@@" data-site="@@SITE@@"><head>${meta}<title>ניהול האתר</title><style id="css">${css}</style></head><body><div id="root"></div>${json('@@DATA@@')}<script>${fs.readFileSync(path.join(here, 'src', 'admin-client.js'), 'utf8')}</script><script id="app">${app}</script><script type="module" id="hot">${read('hot.js')}</script></body></html>\n`);
+console.log('built', js, st);

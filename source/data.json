@@ -1,0 +1,213 @@
+{
+  "v": 1,
+  "lic": "",
+  "apts": [
+    {
+      "id": "amxypxxdo",
+      "area": "haredi",
+      "hood": "שכונת הדוגמה",
+      "street": "רחוב הדקל",
+      "floor": "0",
+      "rooms": "3",
+      "size": "70",
+      "price": "1000000",
+      "note": "דירה לדוגמה.",
+      "status": "sale",
+      "main": {
+        "t": "i",
+        "id": "apartment-1.jpg"
+      },
+      "more": []
+    },
+    {
+      "id": "amxypxh6r",
+      "area": "haredi",
+      "hood": "שכונת הדוגמה",
+      "street": "רחוב הזית",
+      "floor": "1",
+      "rooms": "4",
+      "size": "79",
+      "price": "1085000",
+      "note": "דירה לדוגמה.",
+      "status": "sale",
+      "main": {
+        "t": "i",
+        "id": "apartment-2.jpg"
+      },
+      "more": []
+    },
+    {
+      "id": "amxypxbv7",
+      "area": "new",
+      "hood": "שכונת הדוגמה",
+      "street": "רחוב התמר",
+      "floor": "2",
+      "rooms": "5",
+      "size": "88",
+      "price": "1170000",
+      "note": "דירה לדוגמה.",
+      "status": "sale",
+      "main": {
+        "t": "i",
+        "id": "apartment-1.jpg"
+      },
+      "more": []
+    },
+    {
+      "id": "amxypx42b",
+      "area": "haredi",
+      "hood": "שכונת הדוגמה",
+      "street": "רחוב הרימון",
+      "floor": "3",
+      "rooms": "3",
+      "size": "97",
+      "price": "1255000",
+      "note": "דירה לדוגמה.",
+      "status": "sale",
+      "main": {
+        "t": "i",
+        "id": "apartment-2.jpg"
+      },
+      "more": []
+    },
+    {
+      "id": "amxypwrwk",
+      "area": "haredi",
+      "hood": "שכונת הדוגמה",
+      "street": "רחוב הגפן",
+      "floor": "4",
+      "rooms": "4",
+      "size": "106",
+      "price": "1340000",
+      "note": "דירה לדוגמה.",
+      "status": "sale",
+      "main": {
+        "t": "i",
+        "id": "apartment-1.jpg"
+      },
+      "more": []
+    },
+    {
+      "id": "amxypd998",
+      "area": "haredi",
+      "hood": "שכונת הדוגמה",
+      "street": "האלון",
+      "floor": "0",
+      "rooms": "3",
+      "size": "55",
+      "price": "900000",
+      "note": "",
+      "status": "sale",
+      "main": {
+        "t": "i",
+        "id": "apartment-1.jpg"
+      },
+      "more": []
+    },
+    {
+      "id": "d1",
+      "demo": true,
+      "area": "haredi",
+      "hood": "אזור הישיבה",
+      "street": "רחוב לדוגמה",
+      "floor": "2",
+      "rooms": "3",
+      "size": "72",
+      "price": "1050000",
+      "note": "כך תיראה הערה על הדירה",
+      "status": "sale",
+      "main": null,
+      "more": []
+    },
+    {
+      "id": "d2",
+      "demo": true,
+      "area": "new",
+      "hood": "שכונה לדוגמה",
+      "street": "רחוב לדוגמה",
+      "floor": "4",
+      "rooms": "4",
+      "size": "100",
+      "price": "1700000",
+      "note": "",
+      "status": "sale",
+      "main": null,
+      "more": []
+    },
+    {
+      "id": "d3",
+      "demo": true,
+      "area": "city",
+      "hood": "מרכז העיר",
+      "street": "רחוב לדוגמה",
+      "floor": "1",
+      "rooms": "4",
+      "size": "92",
+      "price": "1250000",
+      "note": "",
+      "status": "sold",
+      "main": null,
+      "more": []
+    }
+  ],
+  "prices": [],
+  "psrc": "",
+  "press": [
+    {
+      "id": "p1",
+      "name": "עיתון לדוגמה",
+      "when": "גיליון 1",
+      "quote": "ציטוט לדוגמה מתוך כתבה",
+      "url": "",
+      "imgs": [
+        "campus.jpg"
+      ],
+      "sum": "תקציר לדוגמה."
+    },
+    {
+      "id": "p2",
+      "name": "עיתון לדוגמה",
+      "when": "גיליון 2",
+      "quote": "ציטוט לדוגמה מתוך כתבה",
+      "url": "",
+      "imgs": [
+        "campus.jpg"
+      ],
+      "sum": "תקציר לדוגמה."
+    }
+  ],
+  "vids": {
+    "city": {
+      "id": "city-drone.mp4",
+      "url": "",
+      "text": "סרטון לדוגמה, בלי קול."
+    },
+    "haredi": {
+      "id": "",
+      "url": "",
+      "text": ""
+    },
+    "new": {
+      "id": "",
+      "url": "",
+      "text": ""
+    },
+    "tv": {
+      "id": "channel14.mp4",
+      "poster": "channel14-poster.jpg",
+      "url": "",
+      "text": "סרטון לדוגמה, בלי קול.",
+      "show": "תוכנית לדוגמה",
+      "date": ""
+    }
+  },
+  "texts": {
+    "short": "טקסט לדוגמה.\nבאתר האמיתי בעל העסק עורך את הטקסטים בעצמו, במסך הניהול.",
+    "about": "טקסט לדוגמה.\nבאתר האמיתי בעל העסק עורך את הטקסטים בעצמו, במסך הניהול.",
+    "vision": "טקסט לדוגמה.\nבאתר האמיתי בעל העסק עורך את הטקסטים בעצמו, במסך הניהול.",
+    "city": "טקסט לדוגמה.\nבאתר האמיתי בעל העסק עורך את הטקסטים בעצמו, במסך הניהול.",
+    "haredi": "טקסט לדוגמה.\nבאתר האמיתי בעל העסק עורך את הטקסטים בעצמו, במסך הניהול.",
+    "new": "טקסט לדוגמה.\nבאתר האמיתי בעל העסק עורך את הטקסטים בעצמו, במסך הניהול."
+  },
+  "recs": []
+}
